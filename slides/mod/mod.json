@@ -1,0 +1,114 @@
+{
+  "id": "slide-trigs",
+  "version": "1.0.0",
+  "title": "Slide Trigs",
+  "category": "Sequencer",
+  "license": "GPL-2.0-or-later",
+  "author": "Slide Trigs contributors, UI adapted from Robbie\u2019s GLIDE",
+  "description": "Destination slides for audio tracks. Conflicts with GLIDE.",
+  "device": "digitakt-mk1",
+  "os": "1.54",
+  "sources": [
+    "sites.s",
+    "ui.c",
+    "slide.c",
+    "overlay.s",
+    "events.s"
+  ],
+  "defsym": {
+    "GL_VEL": "0x80001f18",
+    "GL_TURN_DONE": "0x40032c92",
+    "GL_TRIG_DRAW": "0x400368ba"
+  },
+  "cflags": [
+    "-DGL_PATTERN_PP=0x4199ec38",
+    "-DGL_LAYOUT1=0x4197dfb4",
+    "-DGL_POPUP=0x40093ab0",
+    "-DGL_SHOWN=0x4003171c",
+    "-fno-tree-loop-distribute-patterns",
+    "-DSLIDE_OPTIONAL_SCENES",
+    "-DSLIDE_MACHINES"
+  ],
+  "subscribe": [
+    {
+      "event": "ev_tick",
+      "fn": "slide_scan",
+      "order": 55
+    },
+    {
+      "event": "ev_tick",
+      "fn": "slide_tick",
+      "order": 50
+    }
+  ],
+  "resources": {
+    "core": "4.1"
+  },
+  "requires": [
+    "core"
+  ],
+  "sites": [
+    {
+      "addr": "0x40077f7c",
+      "stock": "487980001f18",
+      "op": "jsr",
+      "target": "slide_rsite"
+    },
+    {
+      "addr": "0x40032bc8",
+      "stock": "2a00670000c6",
+      "op": "jsr",
+      "target": "slide_dsite"
+    },
+    {
+      "addr": "0x40032d4a",
+      "stock": "4eb940093ab0",
+      "op": "jsr",
+      "target": "slide_psite"
+    },
+    {
+      "addr": "0x40184318",
+      "stock": "400368ba",
+      "op": "ptr",
+      "target": "slide_draw_s"
+    },
+    {
+      "addr": "0x40077e94",
+      "stock": "4879800014f0",
+      "op": "jsr",
+      "target": "slide_prepare"
+    },
+    {
+      "addr": "0x40074c24",
+      "stock": "203c80002760",
+      "op": "jsr",
+      "target": "slide_finish"
+    },
+    {
+      "addr": "0x40077eac",
+      "stock": "4eb9400ed766",
+      "op": "jsr",
+      "target": "slide_restore"
+    },
+    {
+      "addr": "0x4006f7ea",
+      "stock": "254d0044200a",
+      "op": "jsr",
+      "target": "slide_built_site"
+    },
+    {
+      "addr": "0x40077af2",
+      "stock": "7001e5a88a80",
+      "op": "jsr",
+      "target": "slide_start_site"
+    }
+  ],
+  "weak": [
+    "taktone_scenes_v1",
+    "cm_ui_v3",
+    "cm_ui_v31",
+    "cm_ui_v32",
+    "cm_ui_v33",
+    "sdk_alpha_machines"
+  ]
+}

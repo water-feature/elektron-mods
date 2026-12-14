@@ -1,0 +1,108 @@
+{
+  "id": "slide-trigs-dn1",
+  "version": "1.0.0",
+  "title": "Slide Trigs",
+  "category": "Sequencer",
+  "license": "GPL-2.0-or-later",
+  "author": "Slide Trigs contributors",
+  "description": "Experimental destination slides on native FM synth tracks. TRIG 2 G and H.",
+  "device": "digitone-mk1",
+  "os": "1.43",
+  "sources": [
+    "slide.c"
+  ],
+  "requires": [
+    "core",
+    "seq-events"
+  ],
+  "resources": {
+    "core": "5.1",
+    "names": [
+      "param:190",
+      "param:191",
+      "knob:30:6",
+      "knob:30:7"
+    ]
+  },
+  "subscribe": [
+    {
+      "event": "ev_voice_ready",
+      "fn": "slide_voice_ready",
+      "order": 50
+    },
+    {
+      "event": "ev_voice_free",
+      "fn": "slide_voice_free",
+      "order": 50
+    },
+    {
+      "event": "ev_voice_steal",
+      "fn": "slide_voice_steal",
+      "order": 50
+    },
+    {
+      "event": "ev_render_params",
+      "fn": "slide_render_params",
+      "order": 50
+    },
+    {
+      "event": "ev_transport",
+      "fn": "slide_transport",
+      "order": 50
+    }
+  ],
+  "contribute": [
+    {
+      "to": "core_params",
+      "order": 50,
+      "data": "00000000",
+      "relocs": [
+        [
+          0,
+          "abs32",
+          "sym:slide_params0",
+          0
+        ]
+      ]
+    },
+    {
+      "to": "core_params",
+      "order": 51,
+      "data": "00000000",
+      "relocs": [
+        [
+          0,
+          "abs32",
+          "sym:slide_params1",
+          0
+        ]
+      ]
+    },
+    {
+      "to": "core_knobs",
+      "order": 50,
+      "data": "00000000",
+      "relocs": [
+        [
+          0,
+          "abs32",
+          "sym:slide_knobs0",
+          0
+        ]
+      ]
+    },
+    {
+      "to": "core_knobs",
+      "order": 51,
+      "data": "00000000",
+      "relocs": [
+        [
+          0,
+          "abs32",
+          "sym:slide_knobs1",
+          0
+        ]
+      ]
+    }
+  ]
+}

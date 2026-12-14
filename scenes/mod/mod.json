@@ -1,0 +1,245 @@
+{
+  "id": "taktone-scenes",
+  "version": "1.0.0",
+  "title": "Scenes",
+  "author": "MNM-RE / Taktone",
+  "description": "Four pattern scenes on T1-T4 for original Digitone running Taktone Core. Experimental.",
+  "category": "Performance",
+  "device": "digitakt-mk1",
+  "os": "1.54",
+  "converter": "taktone",
+  "requires": [
+    "core"
+  ],
+  "resources": {
+    "core": "4.5",
+    "names": [
+      "taktone-scenes"
+    ]
+  },
+  "sources": [
+    "scenes.s",
+    "panel.s"
+  ],
+  "subscribe": [
+    {
+      "event": "ev_tick",
+      "fn": "macro_tick",
+      "order": 80
+    },
+    {
+      "event": "ev_key",
+      "fn": "macro_key",
+      "order": 80
+    },
+    {
+      "event": "ev_enc",
+      "fn": "macro_encoder",
+      "order": 80
+    }
+  ],
+  "sites": [
+    {
+      "addr": "0x400004b2",
+      "stock": "4feffff048d700f0",
+      "op": "jmp",
+      "target": "macro_bss_clear"
+    },
+    {
+      "addr": "0x4000fef6",
+      "stock": "4fefffd448d70cfc",
+      "op": "jmp",
+      "target": "macro_set"
+    },
+    {
+      "addr": "0x400924c4",
+      "stock": "4fefffe048d7040c",
+      "op": "jmp",
+      "target": "macro_project_load"
+    },
+    {
+      "addr": "0x4001692a",
+      "stock": "4fefffcc48d77c1c",
+      "op": "jmp",
+      "target": "macro_project_save"
+    },
+    {
+      "addr": "0x4008da22",
+      "stock": "72012039402027f8",
+      "op": "jmp",
+      "target": "macro_shutdown"
+    },
+    {
+      "addr": "0x400849a0",
+      "stock": "4fefffe448d70c7c",
+      "op": "jmp",
+      "target": "macro_pattern_clear"
+    },
+    {
+      "addr": "0x400165ac",
+      "stock": "4fefffec48d70c1c",
+      "op": "jmp",
+      "target": "macro_pattern_save"
+    },
+    {
+      "addr": "0x4001669a",
+      "stock": "4fefffe848d70c3c",
+      "op": "jmp",
+      "target": "macro_kit_save"
+    },
+    {
+      "addr": "0x400162a0",
+      "stock": "4fefffe848d70c1c",
+      "op": "jmp",
+      "target": "macro_pattern_reload"
+    },
+    {
+      "addr": "0x40033076",
+      "stock": "4e56ffb048d73cfc",
+      "op": "jmp",
+      "target": "macro_grid_key"
+    },
+    {
+      "addr": "0x4003b272",
+      "stock": "4e56ffcc48d71cfc",
+      "op": "jmp",
+      "target": "macro_source_key"
+    },
+    {
+      "addr": "0x40031802",
+      "stock": "4fefffb848d77cfc",
+      "op": "jmp",
+      "target": "macro_grid"
+    },
+    {
+      "addr": "0x4003171c",
+      "stock": "4fefffd848d70c04",
+      "op": "jmp",
+      "target": "macro_display"
+    },
+    {
+      "addr": "0x400ca5aa",
+      "stock": "4fefffdc48d73c1c",
+      "op": "jmp",
+      "target": "macro_draw"
+    },
+    {
+      "addr": "0x40077e9a",
+      "stock": "4eb940074b9e",
+      "op": "jsr",
+      "target": "macro_render"
+    },
+    {
+      "addr": "0x400e622e",
+      "stock": "4eb94000268e",
+      "op": "jsr",
+      "target": "macro_frame"
+    },
+    {
+      "addr": "0x4017ee80",
+      "stock": "4000fa80",
+      "op": "ptr",
+      "target": "macro_get_sound"
+    },
+    {
+      "addr": "0x40014330",
+      "stock": "4eb9400e8ae8",
+      "op": "keep2",
+      "target": "macro_pattern_memcpy"
+    },
+    {
+      "addr": "0x400145e8",
+      "stock": "4eb9400e8ae8",
+      "op": "keep2",
+      "target": "macro_pattern_memcpy"
+    },
+    {
+      "addr": "0x40014824",
+      "stock": "4eb9400e8ae8",
+      "op": "keep2",
+      "target": "macro_pattern_memcpy"
+    },
+    {
+      "addr": "0x40014e50",
+      "stock": "4eb9400e8ae8",
+      "op": "keep2",
+      "target": "macro_pattern_memcpy"
+    },
+    {
+      "addr": "0x40014fc0",
+      "stock": "4eb9400e8ae8",
+      "op": "keep2",
+      "target": "macro_pattern_memcpy"
+    },
+    {
+      "addr": "0x40015376",
+      "stock": "49f9400e8ae8",
+      "op": "keep2",
+      "target": "macro_pattern_memcpy"
+    },
+    {
+      "addr": "0x400153bc",
+      "stock": "47f9400e8ae8",
+      "op": "keep2",
+      "target": "macro_pattern_memcpy"
+    },
+    {
+      "addr": "0x40017e92",
+      "stock": "49f9400e8ae8",
+      "op": "keep2",
+      "target": "macro_pattern_memcpy"
+    },
+    {
+      "addr": "0x4001804c",
+      "stock": "49f9400e8ae8",
+      "op": "keep2",
+      "target": "macro_pattern_memcpy"
+    },
+    {
+      "addr": "0x40019340",
+      "stock": "4bf9400e8ae8",
+      "op": "keep2",
+      "target": "macro_pattern_memcpy"
+    },
+    {
+      "addr": "0x400194b0",
+      "stock": "47f9400e8ae8",
+      "op": "keep2",
+      "target": "macro_pattern_memcpy"
+    },
+    {
+      "addr": "0x40019596",
+      "stock": "4bf9400e8ae8",
+      "op": "keep2",
+      "target": "macro_pattern_memcpy"
+    },
+    {
+      "addr": "0x40019844",
+      "stock": "4eb9400e8ae8",
+      "op": "keep2",
+      "target": "macro_pattern_memcpy"
+    },
+    {
+      "addr": "0x4001a38c",
+      "stock": "4bf9400e8ae8",
+      "op": "keep2",
+      "target": "macro_pattern_memcpy"
+    },
+    {
+      "addr": "0x4001a50a",
+      "stock": "49f9400e8ae8",
+      "op": "keep2",
+      "target": "macro_pattern_memcpy"
+    },
+    {
+      "addr": "0x4020bed4",
+      "stock": "0000001400100000",
+      "op": "bytes",
+      "new": "0000001300080000",
+      "kind": "data"
+    }
+  ],
+  "weak": [
+    "slide_overlay_v1"
+  ]
+}
