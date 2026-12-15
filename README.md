@@ -4,7 +4,7 @@ Elekloader mods for Elektron instruments.
 
 | Mod | Runs on | What it does |
 | --- | --- | --- |
-| [Slide Trigs](slides/README.md) | Digitakt MK1 OS 1.54 and Taktone | Slide pitch and parameters into a sequencer step. |
-| [Scenes](scenes/README.md) | Taktone | Hold T1–T4 to apply saved parameter changes. |
+| [Slide Trigs](slides/README.md) | Digitakt MK1 OS 1.53 or 1.54 and Taktone | Slide pitch and parameters into a sequencer step. |
+| [Scenes](scenes/README.md) | Taktone with Digitakt base OS 1.53 or 1.54 | Hold T1–T4 to apply saved parameter changes. |
 
 [Downloads](https://github.com/water-feature/elektron-mods/releases) · [Build from source](BUILD.md)

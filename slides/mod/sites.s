@@ -32,7 +32,7 @@ slide_finish:
         .globl slide_restore
 slide_restore:
         jsr restore_params
-        jmp 0x400ed766
+        jmp GL_LFO_STAGE
 
 | ---- the TRIG view's knob turn: its size (0x40032bc8) ----------------------
 | was: move.l d0,d5 ; beq.w 0x40032c92 (no change: done). a2 the view, d2 the

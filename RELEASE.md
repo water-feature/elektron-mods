@@ -1,21 +1,19 @@
 # v1.0.0 · Slide Trigs and Scenes
 
-Three independently installable Elekloader modules share this version. Use [the target guide](README.md) to choose the right engine. No hardware results are available for 1.0.0.
+Choose the package with the Digitakt base OS in its filename. Both mods have builds for 1.53 and 1.54.
 
-| Module and target | Change | Local verification |
-|---|---|---|
-| Slide Trigs · Digitakt MK1 1.54 | Destination pitch and parameter slides, track defaults, per-step overrides and range-based machine support | Core 4.5, native link, Taktone solo and paired |
-| Slide Trigs · native Digitone MK1 1.43 | Experimental FM slides on TRIG page 2 with selected parameter support | Core 5.5 and seq-events 0.1, native link |
-| Scenes · Taktone Core 1.54 | Four held scenes with optional Slide Trigs integration | Core 4.5 with converter, solo and paired in both module orders |
+| Mod | Where it runs | What you need |
+| --- | --- | --- |
+| [Slide Trigs](slides/README.md) | Digitakt MK1 and Taktone | Matching Digitakt OS and Elekloader Core 4.1 or later. Use the Taktone converter when building for Taktone. |
+| [Scenes](scenes/README.md) | Taktone | Matching Digitakt OS, Elekloader Core 4.5 or later, and converter-aware Elekloader with support for Taktone-only packages. |
 
-All three packages passed lint and reproduced byte for byte on a second build. Six CLI firmware builds matched the TypeScript engine byte for byte. All three Taktone combinations passed update and recovery verification. Both Scenes configurations passed the 1,989-instruction audit. The combined image passed 42 site checks. Eight host tests and a separate 180-control descriptor check passed.
-
-Earlier user reports covered Slide Trigs 0.6 on Taktone, including a combination with Scenes 0.2. They provide no case-by-case results for this release or evidence for either native target. No emulator or device run was performed. See [hardware checks](TESTING.md) for remaining work.
+The release was checked with Core 4.5. Both base OS versions passed local linking and Taktone conversion checks with each mod on its own and with both installed. The 1.0.0 builds still need hardware testing. Native Digitone uses the TRIG controls for portamento.
 
 ## SHA-256
 
 ```
-46f81a4d259631ebc282cdc25fb13b31984467b81c40bc1d7c9b72ef5b4a6d19  scenes-1.0.0-taktone-core-os1.54.elemod
-430279e1b7698aa649a1ea9ea35e54405fa03097be94e2111db9b9e12c354d56  slide-trigs-1.0.0-digitakt-mk1-os1.54.elemod
-dd384e28db78f20e2cf1a35d36661b5d7f42b1edb170de0b9c6c60b534c9061a  slide-trigs-1.0.0-digitone-mk1-os1.43.elemod
+6860ddfaaab7ace670a26b12531cb5d9d5c9c03537c210253e7ec131e905e950  scenes-1.0.0-taktone-core-os1.53.elemod
+20efe2ad46a3a16da31641a77eeefcaadeaad88dab49343b74614c0c3b35a407  scenes-1.0.0-taktone-core-os1.54.elemod
+ca128a84c1d3c49ebf8e2d037dabbba135aa8383826c14e7469fcbd88debbf7e  slide-trigs-1.0.0-digitakt-mk1-os1.53.elemod
+0172af498775918d2909afa47a036202ccb73cf90eb5df36195becdbd0ab8436  slide-trigs-1.0.0-digitakt-mk1-os1.54.elemod
 ```

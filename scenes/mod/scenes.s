@@ -35,8 +35,6 @@
  .equ SCENE_TRANSPORT_MASK, 0x431b8080
  .equ TABLE, 0x431c0000
  .equ SCENE_MAGIC, 0x53434e33
- .equ PROJECT_GLOBAL, 0x421fab90
- .equ PATTERN_GLOBAL, 0x4199ec38
  .equ LED_INIT, 0x47be01e2
  .equ LED_CACHE, 0x431b8100
  .equ LED_PACKET, 0x431b8104
@@ -58,10 +56,6 @@
  .equ DIAG_RING, 0x431be000
  .equ SHUT_HEADER, 0x434c0000
  .equ SHUT_PACK, 0x43500000
- .equ RESERVE_START, 0x4319e6b0
- .equ RESERVE_END, 0x4399e6b0
- .equ GUARD_LOW, 0x4319e6b0
- .equ GUARD_HIGH, 0x4399e6ac
  .equ GUARD_MAGIC, 0x58445443
  .equ OLD_FRAME, 0x4000268e
  .globl macro_bss_clear
@@ -337,7 +331,7 @@ key_scene_range:
  or.l %d5,DOWN
  jsr sync_context
  pea 1:w
- jsr 0x400d399c
+ jsr STOCK_400D399C
  addq.l #4,%sp
  tst.l %d0
  bne.w key_toggle
@@ -450,7 +444,7 @@ grid_key_common:
  beq.w grid_key_taken
  movea.l %d0,%a0
  move.l (%a0),%d0
- cmpi.l #0x4017ee58,%d0
+ cmpi.l #STOCK_PATTERN_TYPE,%d0
  bne.w grid_key_taken
  move.l %d4,-(%sp)
  jsr 0x40078d80
@@ -628,7 +622,7 @@ macro_set:
  movea.l 44(%sp),%a2
  move.l 48(%sp),%d2
  move.l (%a2),%d0
- cmpi.l #0x4017ee58,%d0
+ cmpi.l #STOCK_PATTERN_TYPE,%d0
  bne.w set_invalid
 set_domain:
  move.l 56(%sp),%d4
@@ -963,7 +957,7 @@ startup_clear_aux:
  move.l #512,%d1
  jsr macro_enable_empty_scenes
  move.l #GUARD_MAGIC,%d0
- move.l %d0,GUARD_LOW
+ move.l %d0,RESERVE_START
  move.l %d0,GUARD_HIGH
  moveq #1,%d0
  move.l %d0,RAM_READY
@@ -981,7 +975,7 @@ macro_bss_clear:
  moveq #0,%d5
  moveq #0,%d6
  moveq #0,%d7
- lea 0x40253000,%a0
+ lea STOCK_BSS_START,%a0
 bss_low:
  movem.l %d4/%d5/%d6/%d7,(%a0)
  lea 16(%a0),%a0
@@ -991,7 +985,7 @@ bss_low:
 bss_high:
  movem.l %d4/%d5/%d6/%d7,(%a0)
  lea 16(%a0),%a0
- cmpa.l #0x439d1000,%a0
+ cmpa.l #STOCK_BSS_END,%a0
  bne.w bss_high
  moveq #0,%d1
  movem.l (%sp),%d4/%d5/%d6/%d7
@@ -1265,7 +1259,7 @@ store_clear_header:
  pea NATIVE_HEADER
  pea 512:w
  move.l %d3,-(%sp)
- jsr 0x400e2c14
+ jsr STOCK_400E2C14
  lea 12(%sp),%sp
  move.l %d0,%d1
  moveq #6,%d0
@@ -1276,7 +1270,7 @@ store_clear_header:
  lea NATIVE_HEADER,%a0
  bra.w store_copy_header
 store_poll_header:
- lea 0x406490e8,%a0
+ lea STOCK_SAVE_HEADER,%a0
 store_copy_header:
  lea 0x100(%a2),%a1
  moveq #68,%d1
@@ -1315,7 +1309,7 @@ store_chunk:
  bne.w store_poll_chunk
  pea 0x8000
  move.l %d5,-(%sp)
- jsr 0x400e2dfa
+ jsr STOCK_400E2DFA
  lea 12(%sp),%sp
  move.l %d0,%d1
  moveq #7,%d0
@@ -1341,7 +1335,7 @@ store_commit:
  bne.w store_poll_commit
  pea 0x8000
  move.l %d3,-(%sp)
- jsr 0x400e2dfa
+ jsr STOCK_400E2DFA
  lea 12(%sp),%sp
  move.l %d0,%d1
  moveq #7,%d0
@@ -1370,7 +1364,7 @@ store_done:
  tst.l %d4
  bne.w store_guard_released
  pea 28(%sp)
- jsr 0x4013880e
+ jsr STOCK_4013880E
  addq.l #4,%sp
 store_guard_released:
  move.l %d2,%d0
@@ -1408,7 +1402,7 @@ load_common:
  move.l %d3,%d0
  addi.l #0x1bc0,%d0
  move.l %d0,-(%sp)
- jsr 0x400e2c14
+ jsr STOCK_400E2C14
  lea 12(%sp),%sp
  move.l %d0,%d1
  moveq #6,%d0
@@ -1460,7 +1454,7 @@ load_chunk:
  move.l %a3,-(%sp)
  pea 0x8000
  move.l %d3,-(%sp)
- jsr 0x400e2c14
+ jsr STOCK_400E2C14
  lea 12(%sp),%sp
  move.l %d0,%d1
  moveq #6,%d0
@@ -1552,7 +1546,7 @@ load_done:
  move.l LOAD_STATUS,%d1
  jsr macro_diag
  pea 28(%sp)
- jsr 0x4013880e
+ jsr STOCK_4013880E
  addq.l #4,%sp
  movem.l (%sp),%d2/%d3/%d4/%d5/%a2/%a3/%a4
  lea 36(%sp),%sp
@@ -1610,7 +1604,7 @@ validate_done:
 macro_storage_tick:
  lea -20(%sp),%sp
  movem.l %d2/%d3/%d4/%a2/%a4,(%sp)
- move.l GUARD_LOW,%d0
+ move.l RESERVE_START,%d0
  cmpi.l #GUARD_MAGIC,%d0
  bne.w storage_guard_failed
  move.l GUARD_HIGH,%d0
@@ -1660,7 +1654,7 @@ storage_tick_slot:
  jsr macro_project_slot
  tst.l INITIALIZED
  bne.w storage_tick_normal
- move.l 0x402027f8,%d1
+ move.l STOCK_SHUTDOWN_FLAGS,%d1
  cmpi.l #1,%d1
  bhi.w storage_tick_normal
  lsl.l #8,%d1
@@ -1765,7 +1759,7 @@ project_load_done:
 project_load_original:
  lea -0x20(%sp),%sp
  movem.l %d2/%d3/%a2,(%sp)
- jmp 0x400924cc
+ jmp STOCK_PROJECT_LOAD
 
 macro_project_save:
  lea -20(%sp),%sp
@@ -1811,7 +1805,7 @@ project_save_initialized:
 project_save_done:
  move.l SAVE_RESULT,%d2
  pea 12(%sp)
- jsr 0x4013880e
+ jsr STOCK_4013880E
  addq.l #4,%sp
  move.l %d2,%d0
  movem.l (%sp),%d2/%d3/%a2
@@ -1838,7 +1832,7 @@ shutdown_unready:
  movem.l (%sp),%d0/%d1/%d2/%d3/%d4/%d5/%d6/%d7/%a0/%a1/%a2/%a3/%a4/%a5
  lea 56(%sp),%sp
  moveq #1,%d1
- move.l 0x402027f8,%d0
+ move.l STOCK_SHUTDOWN_FLAGS,%d0
  jmp 0x4008da2a
 
 | Sparse on disk, dense in RAM: each occupied pattern keeps its 4096-byte row.
@@ -1962,11 +1956,11 @@ unpack_rows_done:
 macro_io_lock:
  move.l %a2,-(%sp)
  movea.l %a0,%a2
- jsr 0x40137a4a
+ jsr STOCK_40137A4A
  addi.l #0x14f74,%d0
  move.l %d0,-(%sp)
  move.l %a2,-(%sp)
- jsr 0x401387e8
+ jsr STOCK_401387E8
  addq.l #8,%sp
  movea.l (%sp)+,%a2
  rts
@@ -2029,7 +2023,7 @@ macro_pattern_memcpy:
  move.l %d4,-(%sp)
  move.l %d3,-(%sp)
  move.l %d2,-(%sp)
- jsr 0x400e8ae8
+ jsr STOCK_PATTERN_MEMCPY
  lea 12(%sp),%sp
  move.l %d0,%d5
  cmpi.l #0xfc154c,%d4
@@ -2298,7 +2292,7 @@ partial_restore_word:
  move.l %d0,AUDIO_DIRTY
 partial_release:
  pea 32(%sp)
- jsr 0x4013880e
+ jsr STOCK_4013880E
  addq.l #4,%sp
  move.l %d6,%d0
  movem.l (%sp),%d2/%d3/%d4/%d5/%d6/%d7/%a2/%a3
@@ -2393,7 +2387,7 @@ recover_done:
 scene_draw_original:
  lea -36(%sp),%sp
  movem.l %d2-%d4/%a2-%a5,(%sp)
- jmp 0x400ca5b2
+ jmp STOCK_DRAW
 
 | Called with a validated held record and the tagged SLIDE setting.
 scene_edit:

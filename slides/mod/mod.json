@@ -18,7 +18,8 @@
   "defsym": {
     "GL_VEL": "0x80001f18",
     "GL_TURN_DONE": "0x40032c92",
-    "GL_TRIG_DRAW": "0x400368ba"
+    "GL_TRIG_DRAW": "0x400368ba",
+    "GL_LFO_STAGE": "0x400ed766"
   },
   "cflags": [
     "-DGL_PATTERN_PP=0x4199ec38",
@@ -110,5 +111,81 @@
     "cm_ui_v32",
     "cm_ui_v33",
     "sdk_alpha_machines"
-  ]
+  ],
+  "ports": {
+    "1.53": {
+      "sites": [
+        {
+          "addr": "0x40077f7c",
+          "stock": "487980001f18",
+          "op": "jsr",
+          "target": "slide_rsite"
+        },
+        {
+          "addr": "0x40032bc8",
+          "stock": "2a00670000c6",
+          "op": "jsr",
+          "target": "slide_dsite"
+        },
+        {
+          "addr": "0x40032d4a",
+          "stock": "4eb940093a6c",
+          "op": "jsr",
+          "target": "slide_psite"
+        },
+        {
+          "addr": "0x40184018",
+          "stock": "400368ba",
+          "op": "ptr",
+          "target": "slide_draw_s"
+        },
+        {
+          "addr": "0x40077e94",
+          "stock": "4879800014f0",
+          "op": "jsr",
+          "target": "slide_prepare"
+        },
+        {
+          "addr": "0x40074c24",
+          "stock": "203c80002760",
+          "op": "jsr",
+          "target": "slide_finish"
+        },
+        {
+          "addr": "0x40077eac",
+          "stock": "4eb9400ed53e",
+          "op": "jsr",
+          "target": "slide_restore"
+        },
+        {
+          "addr": "0x4006f7ea",
+          "stock": "254d0044200a",
+          "op": "jsr",
+          "target": "slide_built_site"
+        },
+        {
+          "addr": "0x40077af2",
+          "stock": "7001e5a88a80",
+          "op": "jsr",
+          "target": "slide_start_site"
+        }
+      ],
+      "defsym": {
+        "GL_VEL": "0x80001f18",
+        "GL_TURN_DONE": "0x40032c92",
+        "GL_TRIG_DRAW": "0x400368ba",
+        "GL_LFO_STAGE": "0x400ed53e"
+      },
+      "cflags": [
+        "-DGL_PATTERN_PP=0x4199dc38",
+        "-DGL_LAYOUT1=0x4197cfb4",
+        "-DGL_POPUP=0x40093a6c",
+        "-DGL_SHOWN=0x4003171c",
+        "-fno-tree-loop-distribute-patterns",
+        "-DSLIDE_OPTIONAL_SCENES",
+        "-DSLIDE_MACHINES",
+        "-DSLIDE_OS153"
+      ]
+    }
+  }
 }

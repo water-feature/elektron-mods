@@ -9,7 +9,7 @@
 #define ENGINE ((volatile int16_t *)0x80001502)
 #define SMOOTH ((volatile int16_t *)0x80002772)
 #define ACCUM ((volatile uint32_t *)0x80002b50)
-#ifdef SLIDE_EXTENDED
+#if defined(SLIDE_OS153) || defined(SLIDE_EXTENDED)
 #define POOL ((const uint8_t *)0x41976466)
 #define SPEED ((const uint32_t *)0x4018ea20)
 #define PLAYING (*(volatile uint32_t *)0x4199dc2c == 1)

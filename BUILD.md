@@ -17,9 +17,23 @@ sh build.sh "$work/release"
 (cd "$work/release/assets" && shasum -a 256 -c ../SHA256SUMS)
 ```
 
-Use a fresh output path. Only the three files under assets are release candidates. Keep the parent directory private. It includes local firmware, dependencies, converter outputs, logs and symbol maps. Compare the resulting hashes with [the release record](RELEASE.md).
+Use a fresh output path. The assets output also includes an experimental native Digitone package from the original test suite. The public release uses the Digitakt and Taktone packages. Keep the parent directory private. It includes local firmware, dependencies, converter outputs, logs and symbol maps. Compare the resulting hashes with [the release record](RELEASE.md).
 
 Run `sh slides/host-test.sh` with SDK set for the eight hardware-independent tests. The optional `python3 slides/test_mnm.py PACKAGE MANIFEST` checks a separately supplied MNM Voices 1.0 package against its own source manifest. It exercises machine descriptors without linking that package into the release.
+
+## Build for OS 1.53
+
+The 1.53 ports share the same sources as 1.54. The SDK selects the port from the stock image.
+
+```sh
+export PYTHONPATH="$SDK" ELEKLOADER_CROSS=m68k-elf-
+out=$(mktemp -d)
+python3 -m elekloader.sdk.build "$SDK/mods/core" --stock "$DT153" --out "$out"
+python3 -m elekloader.sdk.build slides/mod --stock "$DT153" --out "$out"
+python3 -m elekloader.sdk.build scenes/mod --stock "$DT153" --out "$out"
+```
+
+Set DT153 to your stock Digitakt MK1 OS 1.53 SysEx. Install the packages with Core for the same OS. For Scenes and for Slide Trigs on Taktone, pass `--converter taktone` when linking. Run the Taktone converter with the same stock file and the Digitone 1.43 donor. Make sure the converter loads its bundled Python libraries by clearing the SDK PYTHONPATH for the converter invocation.
 
 ## Verification
 
