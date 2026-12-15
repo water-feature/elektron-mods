@@ -20,12 +20,12 @@ Hold until the Shop supplies seq-events for Digitone MK1 OS 1.43. Recheck the ex
 
 ## Scenes · internal copy on hold
 
-Do not submit until the Shop accepts and enforces converter-restricted packages and distribution rights are confirmed. Preserve the converter field. If licensing changes the manifest, rebuild and replace the hashes before release.
+Do not submit until the Shop accepts and enforces converter-restricted packages and the author has chosen a Scenes distribution licence. Preserve the converter field. If licensing changes the manifest, rebuild and replace the hashes before release.
 
 - **Only these files** — `scenes-1.0.0-taktone-core-os1.54.elemod`
 - **Summary** — Hold T1–T4 to apply four pattern scenes on an original Digitone running Taktone Core 1.54. Requires the Taktone converter and Digitakt Core 4.5 or later. Slide Trigs integration is optional.
 - **Tested on a unit** — No hardware test of 1.0.0. A user reported an earlier Scenes 0.2 and Slide Trigs 0.6 combination working on Taktone. Both receiver types passed local static checks for 1.0.0.
-- **Licence** — Unresolved. Obtain permission and a compatible redistribution licence for the adapted Taktone assembly.
+- **Licence** — Pending the author’s choice for Scenes.
 
 ## Local preflight
 
