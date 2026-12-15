@@ -1,4 +1,4 @@
-# v1.0.0 · Slide Trigs and Scenes
+# Release notes for Slide Trigs and Scenes 1.0.0
 
 Choose the package with the Digitakt base OS in its filename. Both mods have builds for 1.53 and 1.54.
 
@@ -7,7 +7,7 @@ Choose the package with the Digitakt base OS in its filename. Both mods have bui
 | [Slide Trigs](slides/README.md) | Digitakt MK1 and Taktone | Matching Digitakt OS and Elekloader Core 4.1 or later. Use the Taktone converter when building for Taktone. |
 | [Scenes](scenes/README.md) | Taktone | Matching Digitakt OS, Elekloader Core 4.5 or later, and converter-aware Elekloader with support for Taktone-only packages. |
 
-The release was checked with Core 4.5. Both base OS versions passed local linking and Taktone conversion checks with each mod on its own and with both installed. The 1.0.0 builds still need hardware testing. Native Digitone uses the TRIG controls for portamento.
+The packages were checked with Core 4.5. Both base OS versions passed local linking and Taktone conversion checks with each mod on its own and with both installed. The 1.0.0 builds still need hardware testing. Native Digitone uses the TRIG controls for portamento.
 
 ## SHA-256
 

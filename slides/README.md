@@ -10,7 +10,7 @@ Slide Trigs adds pitch and parameter slides to the Digitakt sequencer. Turn on a
 
 ## Install
 
-Choose the Digitakt MK1 .elemod with your OS in the filename. Load the matching stock OS, Core and the .elemod in Elekloader. [Downloads](https://github.com/water-feature/elektron-mods/releases)
+Choose the Digitakt MK1 .elemod with your OS in the filename. Load the matching stock OS, Core and the .elemod in Elekloader. [Downloads](https://github.com/water-feature/elektron-mods/releases/tag/slide-trigs-v1.0.0)
 
 Back up your projects and try it with a disposable project first.
 

@@ -1,8 +1,10 @@
 # Mod Shop submission drafts
 
-Use [Submit a mod](https://github.com/elekloader/shop/issues/new?template=submit-mod.yml) once per approved listing after publication. No submission has been made. Use `water-feature/elektron-mods` as the repository. Set Release tag to `v1.0.0`, leave commit blank, and select exactly the listed filenames in **Only these files**. Leave Updates unticked for the Shop default. Complete the authorship and firmware declarations only after confirming both.
+Use [Submit a mod](https://github.com/elekloader/shop/issues/new?template=submit-mod.yml) once per approved listing after publication. No submission has been made. Use `water-feature/elektron-mods` as the repository. Use the release tag under the relevant mod below, leave commit blank, and select exactly the listed filenames in **Only these files**. Leave Updates unticked for the Shop default. Complete the authorship and firmware declarations only after confirming both.
 
 ## Slide Trigs · Digitakt MK1
+
+Use release tag `slide-trigs-v1.0.0`.
 
 - **Only these files** — `slide-trigs-1.0.0-digitakt-mk1-os1.53.elemod` and `slide-trigs-1.0.0-digitakt-mk1-os1.54.elemod`
 - **Summary** — Slide pitch, supported parameters or both into a destination trig on Digitakt MK1 OS 1.53 or 1.54. Set track defaults and override individual steps. Requires Core 4.1 or later. Conflicts with GLIDE.
@@ -10,6 +12,8 @@ Use [Submit a mod](https://github.com/elekloader/shop/issues/new?template=submit
 - **Licence** — Leave blank. The package declares GPL-2.0-or-later.
 
 ## Scenes · internal copy on hold
+
+Use release tag `scenes-v1.0.0`.
 
 Do not submit until the Shop accepts and enforces converter-restricted packages and the author has chosen a Scenes distribution licence. Preserve the converter field. If licensing changes the manifest, rebuild and replace the hashes before release.
 

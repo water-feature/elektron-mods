@@ -7,4 +7,4 @@ Scenes requires Digitakt Core 4.5 or later and a loader that accepts Taktone-onl
 
 ## Install
 
-Choose the Scenes .elemod that matches the Digitakt base OS you use to build Taktone, either 1.53 or 1.54. Load it with the matching stock OS and Digitakt Core in Elekloader, select the Taktone target, then pass the result through the Taktone converter with the Digitone 1.43 donor. [Downloads](https://github.com/water-feature/elektron-mods/releases)
+Choose the Scenes .elemod that matches the Digitakt base OS you use to build Taktone, either 1.53 or 1.54. Load it with the matching stock OS and Digitakt Core in Elekloader, select the Taktone target, then pass the result through the Taktone converter with the Digitone 1.43 donor. [Downloads](https://github.com/water-feature/elektron-mods/releases/tag/scenes-v1.0.0)
