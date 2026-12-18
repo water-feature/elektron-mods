@@ -11,19 +11,17 @@ Use release tag `slide-trigs-v1.0.0`.
 - **Tested on a unit** — No hardware test of 1.0.0. Host tests and local CLI and web engine builds passed with Core 4.5. Earlier Taktone reports do not cover native Digitakt.
 - **Licence** — Leave blank. The package declares GPL-2.0-or-later.
 
-## Scenes · internal copy on hold
+## taktone-scenes · internal copy on hold
 
-The `scenes-v1.0.0` tag identifies the original assets. Keep this draft on
-hold until a release contains the rebuilt Scenes packages. Verify the tag,
-filenames and hashes against that release before submitting.
+Use release tag `taktone-scenes-v1.0.1`.
 
-Do not submit until the Shop accepts and enforces converter-restricted packages. Preserve the converter field. Check the [candidate hashes](SCENES-1.0.1.md) before release.
+Do not submit until the Shop accepts and enforces converter-restricted packages. Preserve the converter field. Check the [release hashes](taktone-scenes-1.0.1.md) before release.
 
-- **Only these files** — `scenes-1.0.1-taktone-core-os1.53.elemod` and `scenes-1.0.1-taktone-core-os1.54.elemod`
+- **Only these files** — `taktone-scenes-1.0.1-taktone-core-os1.53.elemod` and `taktone-scenes-1.0.1-taktone-core-os1.54.elemod`
 - **Summary** — Hold T1–T4 to apply four pattern scenes on an original Digitone running Taktone. Requires the Taktone converter and Digitakt Core 4.5 or later. Slide Trigs integration is optional.
-- **Tested on a unit** — Physical testing of Scenes 1.0.1 is pending. Both OS variants passed local linking and conversion checks.
+- **Tested on a unit** — Physical testing of taktone-scenes 1.0.1 is pending. Both OS variants passed local linking and conversion checks.
 - **Licence** — MIT for the current local source. Rebuild and verify the exact release assets before submission.
 
 ## Local preflight
 
-[Upstream #503](https://github.com/elekloader/elekloader/pull/503) tracks restricted modules. Converter choice in the Shop UI alone does not establish support for restricted manifests. Recheck both submission and installation before listing Scenes.
+[Upstream #503](https://github.com/elekloader/elekloader/pull/503) tracks restricted modules. Converter choice in the Shop UI alone does not establish support for restricted manifests. Recheck both submission and installation before listing taktone-scenes.

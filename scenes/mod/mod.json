@@ -1,7 +1,7 @@
 {
   "id": "taktone-scenes",
   "version": "1.0.1",
-  "title": "Scenes",
+  "title": "taktone-scenes",
   "author": "MNM-RE / Taktone",
   "description": "Four pattern scenes on T1-T4 for original Digitone running Taktone Core. Experimental.",
   "category": "Performance",

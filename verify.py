@@ -16,7 +16,7 @@ digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
 for src, key, title, device, osver, minimum, qualifier in [
     ('slides/mod','slide-trigs','Slide Trigs','digitakt','1.54','4.1','digitakt-mk1'),
     ('slides/dn1','slide-trigs-dn1','Slide Trigs','digitone','1.43','5.1','digitone-mk1'),
-    ('scenes/mod','taktone-scenes','Scenes','digitakt','1.54','4.5','taktone-core')]:
+    ('scenes/mod','taktone-scenes','taktone-scenes','digitakt','1.54','4.5','taktone-core')]:
     native = device == 'digitone'
     version = '1.0.1' if key == 'taktone-scenes' else '1.0.0'
     path = root/('dn' if native else 'dt')/(key+'-'+version+'.elemod')
