@@ -1,10 +1,11 @@
 {
   "id": "taktone-scenes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "Scenes",
   "author": "MNM-RE / Taktone",
   "description": "Four pattern scenes on T1-T4 for original Digitone running Taktone Core. Experimental.",
   "category": "Performance",
+  "license": "MIT",
   "device": "digitakt-mk1",
   "os": "1.54",
   "converter": "taktone",
@@ -39,12 +40,6 @@
     }
   ],
   "sites": [
-    {
-      "addr": "0x400004b2",
-      "stock": "4feffff048d700f0",
-      "op": "jmp",
-      "target": "macro_bss_clear"
-    },
     {
       "addr": "0x4000fef6",
       "stock": "4fefffd448d70cfc",
@@ -245,11 +240,6 @@
   "defsym": {
     "PROJECT_GLOBAL": "0x421fab90",
     "PATTERN_GLOBAL": "0x4199ec38",
-    "RESERVE_START": "0x4319e6b0",
-    "RESERVE_END": "0x4399e6b0",
-    "GUARD_HIGH": "0x4399e6ac",
-    "STOCK_BSS_START": "0x40253000",
-    "STOCK_BSS_END": "0x439d1000",
     "STOCK_SAVE_HEADER": "0x406490e8",
     "STOCK_DRAW": "0x400ca5b2",
     "STOCK_PROJECT_LOAD": "0x400924cc",
@@ -266,12 +256,6 @@
   "ports": {
     "1.53": {
       "sites": [
-        {
-          "addr": "0x400004b2",
-          "stock": "4feffff048d700f0",
-          "op": "jmp",
-          "target": "macro_bss_clear"
-        },
         {
           "addr": "0x4000fef6",
           "stock": "4fefffd448d70cfc",
@@ -469,11 +453,6 @@
       "defsym": {
         "PROJECT_GLOBAL": "0x421f9b90",
         "PATTERN_GLOBAL": "0x4199dc38",
-        "RESERVE_START": "0x4319d6b0",
-        "RESERVE_END": "0x4399d6b0",
-        "GUARD_HIGH": "0x4399d6ac",
-        "STOCK_BSS_START": "0x40252000",
-        "STOCK_BSS_END": "0x439d0000",
         "STOCK_SAVE_HEADER": "0x406480e8",
         "STOCK_DRAW": "0x400ca38a",
         "STOCK_PROJECT_LOAD": "0x40092488",

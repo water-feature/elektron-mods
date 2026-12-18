@@ -13,14 +13,16 @@ Use release tag `slide-trigs-v1.0.0`.
 
 ## Scenes · internal copy on hold
 
-Use release tag `scenes-v1.0.0`.
+The `scenes-v1.0.0` tag identifies the original assets. Keep this draft on
+hold until a release contains the rebuilt Scenes packages. Verify the tag,
+filenames and hashes against that release before submitting.
 
-Do not submit until the Shop accepts and enforces converter-restricted packages and the author has chosen a Scenes distribution licence. Preserve the converter field. If licensing changes the manifest, rebuild and replace the hashes before release.
+Do not submit until the Shop accepts and enforces converter-restricted packages. Preserve the converter field. Check the [candidate hashes](SCENES-1.0.1.md) before release.
 
-- **Only these files** — `scenes-1.0.0-taktone-core-os1.53.elemod` and `scenes-1.0.0-taktone-core-os1.54.elemod`
+- **Only these files** — `scenes-1.0.1-taktone-core-os1.53.elemod` and `scenes-1.0.1-taktone-core-os1.54.elemod`
 - **Summary** — Hold T1–T4 to apply four pattern scenes on an original Digitone running Taktone. Requires the Taktone converter and Digitakt Core 4.5 or later. Slide Trigs integration is optional.
-- **Tested on a unit** — No hardware test of 1.0.0. A user reported an earlier Scenes 0.2 and Slide Trigs 0.6 combination working on Taktone. Both receiver types passed local static checks for 1.0.0.
-- **Licence** — Pending the author’s choice for Scenes.
+- **Tested on a unit** — Physical testing of Scenes 1.0.1 is pending. Both OS variants passed local linking and conversion checks.
+- **Licence** — MIT for the current local source. Rebuild and verify the exact release assets before submission.
 
 ## Local preflight
 

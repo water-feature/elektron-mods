@@ -1,5 +1,4 @@
-| Original Digitone, Taktone Core 1.54. Called during native BSS clear,
-| after both startup copies and before caches or panel traffic start.
+| Initialize once on the first UI tick, after startup has cleared RAM.
  .section .run,"ax"
  .globl scene_init
  .equ STATE,0x431b8000

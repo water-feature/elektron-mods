@@ -1,5 +1,8 @@
 # Release notes for Slide Trigs and Scenes 1.0.0
 
+This record covers the original release assets. Their Scenes startup hook
+conflicts with MNM Voices. Use [Scenes 1.0.1](SCENES-1.0.1.md) for CPU 2 coexistence.
+
 Choose the package with the Digitakt base OS in its filename. Both mods have builds for 1.53 and 1.54.
 
 | Mod | Where it runs | What you need |

@@ -15,7 +15,7 @@ version = 'RC03' if combined else 'RC02'
 filename = 'Scenes-Slides-RC03.syx' if combined else 'Scenes-RC02.syx'
 out = d/'out'
 manifest = json.loads(Path('mod/mod.json').read_text())
-mod = json.loads((d/'taktone-scenes-1.0.0.elemod').read_text())
+mod = json.loads((d/'taktone-scenes-1.0.1.elemod').read_text())
 report = json.loads((out/'conversion-report.json').read_text())
 assert json.loads((d/'lint.json').read_text())['ok']
 assert mod['converter'] == 'taktone' and mod['requires'] == ['core']
@@ -29,7 +29,10 @@ assert raw.sha256 == report['input_sha256']['modified']
 base = 0x40000400
 main = raw.section(3)
 symbols = mod['symbols']
-run = int.from_bytes(main[0xb4:0xb8],'big') - symbols['macro_bss_clear'][1]
+assert all(int(site['addr'], 16) != 0x400004b2 for site in manifest['sites'])
+frame = next(site for site in manifest['sites'] if site.get('target') == 'macro_frame')
+at = int(frame['addr'], 16) - base + 2
+run = int.from_bytes(main[at:at+4], 'big') - symbols['macro_frame'][1]
 def pointer(name):
     section, offset = symbols[name]
     assert section == '.run'
@@ -98,8 +101,9 @@ for receiver, name in report['output_files'].items():
 
     # The assembler aligns panel.s to a longword after scene_edit's RTS.
     panel_start = symbols['scene_init'][1]
-    assert code[panel_start-4:panel_start] == bytes.fromhex('4e750000')
-    count, errors = audit(code[:panel_start-2],run)
+    text_end = panel_start - 2 if code[panel_start-2:panel_start] == bytes(2) else panel_start
+    assert code[text_end-2:text_end] == bytes.fromhex('4e75')
+    count, errors = audit(code[:text_end],run)
     n, extra = audit(code[panel_start:end],run+panel_start)
     count += n
     errors += extra
@@ -114,5 +118,5 @@ for receiver, name in report['output_files'].items():
             assert bytes([0x70,value,0x23,0xc0])+(0x47be0000+dest).to_bytes(4,'big') in code
     assert image[0x8d1ae:0x8d1c0].hex() == '203c0000200022d8538066fa4e714e714e71'
     checks.append(name)
-assert set(report['output_files']) == {'update','recovery'}
+assert set(report['output_files']) in ({'update', 'install'}, {'update', 'recovery'})
 print(f"{count} scene instructions, {len(manifest['sites']) + (len(ui['sites']) if combined else 0)} sites, UI subscriptions, panel and both receivers verified.")

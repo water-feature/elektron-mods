@@ -16,7 +16,8 @@ raw = syx.Syx.load(source)
 main = raw.section(3)
 manifest = json.loads(Path(__file__).with_name('mod').joinpath('mod.json').read_text())
 checks = []
-for receiver in ('update', 'recovery'):
+assert set(report['output_files']) in ({'update', 'install'}, {'update', 'recovery'})
+for receiver in report['output_files']:
     name = report['output_files'][receiver]
     package = syx.Syx.load(folder / name)
     assert package.sha256 == report['output_sha256'][name]

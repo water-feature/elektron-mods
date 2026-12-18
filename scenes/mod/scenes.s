@@ -55,10 +55,13 @@
  .equ AUDIO_RESTORE, 0x431bd000
  .equ DIAG_RING, 0x431be000
  .equ SHUT_HEADER, 0x434c0000
- .equ SHUT_PACK, 0x43500000
+ .equ SHUT_PACK, 0x434f8000
  .equ GUARD_MAGIC, 0x58445443
  .equ OLD_FRAME, 0x4000268e
- .globl macro_bss_clear
+| Stock or CPU 2 startup clears this state. RAM_READY also drops on errors.
+ .equ STARTED, 0x431b8084
+ .equ GUARD_LOW, 0x431b83fc
+ .equ GUARD_HIGH, 0x4357fffc
  .globl macro_display
  .globl macro_draw
  .globl macro_encoder
@@ -160,6 +163,17 @@ sync_done:
  rts
 
 macro_tick:
+ tst.l STARTED
+ bne.s 1f
+ | A project load can precede the first UI tick.
+ move.l PENDING_OWNER,-(%sp)
+ move.l PENDING_SLOT,-(%sp)
+ jsr scene_init
+ move.l (%sp)+,PENDING_SLOT
+ move.l (%sp)+,PENDING_OWNER
+ moveq #1,%d0
+ move.l %d0,STARTED
+1:
  move.l 4(%sp),%d0
  move.l %d0,CTRL
  jsr macro_storage_tick
@@ -957,38 +971,11 @@ startup_clear_aux:
  move.l #512,%d1
  jsr macro_enable_empty_scenes
  move.l #GUARD_MAGIC,%d0
- move.l %d0,RESERVE_START
+ move.l %d0,GUARD_LOW
  move.l %d0,GUARD_HIGH
  moveq #1,%d0
  move.l %d0,RAM_READY
  movem.l (%sp),%d0/%d1/%a0/%a1
- lea 16(%sp),%sp
- rts
-
-| Stock startup zeros static RAM on both sides of the reserved buddy extent.
-| Retain the stock clobber contract (A0/D1); preserve D4-D7 and the stack.
-macro_bss_clear:
- jsr scene_init
- lea -16(%sp),%sp
- movem.l %d4/%d5/%d6/%d7,(%sp)
- moveq #0,%d4
- moveq #0,%d5
- moveq #0,%d6
- moveq #0,%d7
- lea STOCK_BSS_START,%a0
-bss_low:
- movem.l %d4/%d5/%d6/%d7,(%a0)
- lea 16(%a0),%a0
- cmpa.l #RESERVE_START,%a0
- bne.w bss_low
- lea RESERVE_END,%a0
-bss_high:
- movem.l %d4/%d5/%d6/%d7,(%a0)
- lea 16(%a0),%a0
- cmpa.l #STOCK_BSS_END,%a0
- bne.w bss_high
- moveq #0,%d1
- movem.l (%sp),%d4/%d5/%d6/%d7
  lea 16(%sp),%sp
  rts
 
@@ -1604,7 +1591,7 @@ validate_done:
 macro_storage_tick:
  lea -20(%sp),%sp
  movem.l %d2/%d3/%d4/%a2/%a4,(%sp)
- move.l RESERVE_START,%d0
+ move.l GUARD_LOW,%d0
  cmpi.l #GUARD_MAGIC,%d0
  bne.w storage_guard_failed
  move.l GUARD_HIGH,%d0

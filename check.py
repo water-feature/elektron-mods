@@ -12,7 +12,7 @@ stock, fm, converter = map(os.environ.get, ('DT','DN','TAKTONE'))
 core, native = [next(folder.glob('core-*.elemod')) for folder in (dt,dn)]
 seq = next(dn.glob('seq-events-*.elemod'))
 slides = dt/'slide-trigs-1.0.0.elemod'
-scenes = dt/'taktone-scenes-1.0.0.elemod'
+scenes = dt/'taktone-scenes-1.0.1.elemod'
 digitone = dn/'slide-trigs-dn1-1.0.0.elemod'
 env = dict(os.environ, PYTHONPATH=os.environ['SDK'])
 def cli(tool, *args, reject=None):

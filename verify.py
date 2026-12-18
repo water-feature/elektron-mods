@@ -18,12 +18,13 @@ for src, key, title, device, osver, minimum, qualifier in [
     ('slides/dn1','slide-trigs-dn1','Slide Trigs','digitone','1.43','5.1','digitone-mk1'),
     ('scenes/mod','taktone-scenes','Scenes','digitakt','1.54','4.5','taktone-core')]:
     native = device == 'digitone'
-    path = root/('dn' if native else 'dt')/(key+'-1.0.0.elemod')
+    version = '1.0.1' if key == 'taktone-scenes' else '1.0.0'
+    path = root/('dn' if native else 'dt')/(key+'-'+version+'.elemod')
     doc = json.loads(path.read_text())
     source = Path(src)
     manifest = json.loads((source/'mod.json').read_text())
     for obj in [doc,manifest]:
-        assert (obj['id'], obj['title'], obj['version']) == (key,title,'1.0.0')
+        assert (obj['id'], obj['title'], obj['version']) == (key,title,version)
         assert obj['requires'] == (['core','seq-events'] if native else ['core'])
         assert obj['resources']['core'] == minimum
         assert obj.get('converter') == ('taktone' if key=='taktone-scenes' else None)
@@ -31,7 +32,7 @@ for src, key, title, device, osver, minimum, qualifier in [
         assert (target['device'],target['os']) == (device+'-mk1',osver)
     assert doc['target']['syx_sha256'] == digest(Path(os.environ['DN' if native else 'DT']))
     assert doc['build']['sources'] == {f:digest(source/f) for f in manifest['sources']}
-    name = title.lower().replace(' ','-')+'-1.0.0-'+qualifier+'-os'+osver+'.elemod'
+    name = title.lower().replace(' ','-')+'-'+version+'-'+qualifier+'-os'+osver+'.elemod'
     packages[key] = (path,doc,name)
 
 for i in range(6):
@@ -47,7 +48,7 @@ for i in range(6):
         if not mod['weak']:
             continue
         addr = lambda name: int(symbols[name],16)
-        anchor = 'macro_bss_clear' if entry['id']=='taktone-scenes' else 'slide_rsite'
+        anchor = 'macro_frame' if entry['id']=='taktone-scenes' else 'slide_rsite'
         start = addr(anchor)-mod['symbols'][anchor][1]
         pos = addr('__run_load')-0x40000400+start-addr('__run_start')
         for weak in mod['weak']:
